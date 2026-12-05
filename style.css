@@ -339,6 +339,10 @@ main {
   text-underline-offset: 4px;
 }
 
+/* 開発モード以外では出さない。横画面の開始画面は#screen-ready .model-viewer-linkが
+ * display:blockを指定しており、[hidden]（UA既定のdisplay:none）に勝って表示されていた。 */
+.dev-only[hidden] { display: none !important; }
+
 .tutorial-replay-link {
   background: none;
   border: none;
@@ -1147,6 +1151,25 @@ footer a:hover { color: var(--color-text); }
   #screen-ready .tutorial-replay-note {
     text-align: center;
   }
+}
+
+/* スマホ横向き（高さ360〜412px前後）の開始画面。2列に折り返しても右列が画面の高さを
+ * 超え、「試合を始める」が画面外に切れていたため、余白と装飾を詰めて全体を
+ * スクロールなしで収める。ボタンのタップ領域（44px）は保つ。PC幅（高さ430px超）は対象外。
+ * 左列のコートは残り高さに合わせて縮める（142px=ヘッダ・説明文・枠の分）。 */
+@media (orientation: landscape) and (max-height: 430px) {
+  #app { padding: 6px 16px; }
+  .kicker { display: none; }
+  header { margin-bottom: 4px; }
+  h1 { font-size: 15px; }
+  #screen-ready > * { margin-bottom: 6px; }
+  #screen-ready .description { font-size: 11px; line-height: 1.4; }
+  #screen-ready .player-picker-court {
+    max-width: min(248px, calc((var(--app-vh, 100dvh) - 142px) * 3 / 4));
+  }
+  #screen-ready .start-panel > summary { padding: 6px 16px; }
+  #screen-ready .tutorial-replay-link { min-height: 32px; padding: 4px; }
+  #screen-ready .primary-btn { padding: 10px 24px; }
 }
 
 /* 縦画面フォールバック（デスクトップの縦長ウィンドウ専用: 幅769px以上）。
