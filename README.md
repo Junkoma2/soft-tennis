@@ -146,7 +146,7 @@ https://junkoma2.github.io/soft-tennis/
 
 ## スマホアプリのビルド
 
-Node.js 22以降を用意し、依存パッケージをインストールします。
+Node.js 26以降を用意し、依存パッケージをインストールします。
 
 ```sh
 npm install
